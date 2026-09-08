@@ -227,7 +227,7 @@
   </main>
 
   <footer class="w-full text-center py-8 text-[11px] text-slate-500 border-t border-white/5 mt-4 bg-slate-950/40 relative z-10">
-        <p>ตารางทำงานนี้ถูกสร้างขึ้นโดย AI อาจมีข้อผิดพลาด © 2026 Executive Duty App. สงวนลิขสิทธิ์</p>
+    <p>ระบบตารางทำงานสาขา © 2026 Executive Duty App. สงวนลิขสิทธิ์</p>
     <p class="mt-1 text-slate-600">ข้อมูลอัปเดตจากไฟล์ ตารางทำงาน.csv</p>
   </footer>
 
@@ -281,7 +281,21 @@
     ];
 
     // Day-of-week names (Row 0 of CSV header)
-    const dayNames = ["ส","อา","จ","อ","พ","พฤ","ศ","ส","อา","จ","อ","พ","พฤ","ศ","ส","อา","จ","อ","พ","พฤ","ศ","ส","อา","จ","อ","พ","พฤ","ศ","ส","อา","จ"];
+    // Dynamically generate Thai short weekday names for the current month
+    function generateDayNames(year, month) {
+      const short = ["อา","จ","อ","พ","พฤ","ศ","ส"]; // Sunday to Saturday
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const arr = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayIdx = new Date(year, month, d).getDay(); // 0 = Sunday
+        arr.push(short[dayIdx]);
+      }
+      // Pad to 31 entries to keep array length consistent
+      while (arr.length < 31) arr.push("");
+      return arr;
+    }
+    const now = new Date();
+    const dayNames = generateDayNames(now.getFullYear(), now.getMonth());
 
     // Nickname map for avatar badges
     const nicknames = {
